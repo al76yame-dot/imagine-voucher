@@ -1,4 +1,4 @@
-const CACHE = 'imaginevoucher-v1';
+const CACHE = 'imaginevoucher-v2';
 const ASSETS = [
   './index.html',
   './manifest.json',
