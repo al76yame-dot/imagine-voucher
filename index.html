@@ -90,12 +90,6 @@
   /* Imagine mark. The artwork is a square on its own white ground, so the
      layered shadow the Alyame falcon carries would only outline that square. */
   .lg-main{height:38mm;width:auto;max-width:70mm;object-fit:contain;display:block}
-  /* Partner lockup — the Alyame falcon, opposite edge from the Imagine mark */
-  .partner{display:flex;align-items:center;gap:2.5mm;padding-bottom:2mm;margin-bottom:1mm;
-           border-bottom:1px solid var(--line)}
-  .partner-k{font-size:7px;color:#8a8a8a;font-weight:700;letter-spacing:1.4px;
-             text-transform:uppercase;white-space:nowrap}
-  .lg-alt{height:24mm;width:auto;max-width:48mm;object-fit:contain;display:block}
 
   .mast-right{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2.5mm}
   .agency{font-size:9px;line-height:1.75;text-align:right;direction:ltr}
@@ -408,10 +402,6 @@
           <img src="imagine-logo.svg" alt="Imagine Travel" class="lg-main"/>
         </div>
         <div class="mast-right">
-          <div class="partner">
-            <span class="partner-k" id="d_k_partner">In partnership with</span>
-            <img src="logo.png" alt="Alyame Travel &amp; Tourism" class="lg-alt"/>
-          </div>
           <div class="agency">
             <div><b id="d_k_name">Name</b>: <span id="d_co">IMAGINE TRAVEL</span></div>
             <div><b id="d_k_addr2">Address</b>: <span id="d_addr2">—</span></div>
@@ -530,7 +520,6 @@
               <div><b class="ltr">Egypt</b>: <span class="ltr">+20 2 2082 0221</span></div>
               <div><span class="ltr">+20 110 110 9022</span></div>
               <div><span class="ltr">+20 101 785 7655 &middot; +20 114 337 7200</span></div>
-              <div><b class="ltr">Libya</b>: <span class="ltr">+218 91 325 7652</span></div>
               <div><b id="d_k_cmail">Email</b>: <span class="ltr">info@imaginetravelegypt.com</span></div>
             </div>
           </div>
@@ -651,7 +640,6 @@
       doc:{
         co:'ايمجين ترافيل',
         k_name:'الاسم', k_addr2:'العنوان', k_city:'المدينة', k_country:'الدولة', k_phone:'الهاتف',
-        k_partner:'بالشراكة مع',
         addr2:'7 شارع محمود خيري، مدينة نصر', city:'القاهرة', country:'مصر',
         caddr:'7 شارع محمود خيري، مدينة نصر، القاهرة، مصر',
         booking:'مرجع الحجز', issued:'تاريخ الإصدار', conf:'رقم التأكيد', qr:'امسح الرمز لعرض الحجز',
@@ -732,7 +720,6 @@
       doc:{
         co:'IMAGINE TRAVEL',
         k_name:'Name', k_addr2:'Address', k_city:'City', k_country:'Country', k_phone:'Phone',
-        k_partner:'In partnership with',
         addr2:'7 Mahmoud Khairy St., Nasr City', city:'Cairo', country:'Egypt',
         caddr:'7 Mahmoud Khairy St., Nasr City, Cairo, Egypt',
         booking:'Booking reference', issued:'Issued at', conf:'Confirmation', qr:'Scan to view this booking',
@@ -1015,7 +1002,7 @@
     const t=T[lang], d=t.doc;
 
     const L={d_co:d.co,d_k_name:d.k_name,d_k_addr2:d.k_addr2,d_addr2:d.addr2,d_k_city:d.k_city,d_city:d.city,
-      d_k_country:d.k_country,d_country:d.country,d_k_phone:d.k_phone,d_caddr:d.caddr,d_k_partner:d.k_partner,
+      d_k_country:d.k_country,d_country:d.country,d_k_phone:d.k_phone,d_caddr:d.caddr,
       d_k_booking:d.booking,d_k_issued:d.issued,d_k_conf:d.conf,d_k_qr:d.qr,
       d_k_hotel:d.hotel,d_k_in:d.in,d_k_out:d.out,d_k_nights:d.nights,
       d_k_addr:d.addr,d_k_zone:d.zone,d_k_hphone:d.hphone,d_k_roomtype:d.roomtype,
