@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Hotel Voucher | Imagine Travel</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#0f172a"/>
+<meta name="color-scheme" content="light"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="Hotel Voucher"/>
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='28' fill='%230f172a'/><text x='96' y='110' font-size='80' text-anchor='middle' fill='%23C5A059' font-family='serif' font-weight='700'>H</text></svg>"/>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  html{color-scheme:light !important}
+  :root{color-scheme:light !important;forced-color-adjust:none;
+        --navy:#15418a;--gold:#e08a1e;--ink:#333;--line:#dcdcdc;--cell:#f4f4f4;--bar:#7d7d7d}
+  html,body{background:#eef0f3 !important;color:#222 !important}
+  body{margin:0;padding:0;forced-color-adjust:none !important}
+  body[data-lang="ar"]{font-family:'Cairo','Tahoma','Segoe UI',sans-serif;direction:rtl}
+  body[data-lang="en"]{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;direction:ltr}
+  .app{max-width:1100px;margin:0 auto;padding:16px}
+  h1{font-size:19px;margin:8px 0 16px;text-align:center;color:#0f172a}
+
+  .panel{background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:16px}
+  .grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  label{display:block;font-size:12.5px;margin-bottom:4px;color:#444}
+  input,select,textarea{width:100%;padding:8px 10px;border:1px solid #cfd4da;border-radius:6px;font-size:13.5px;background:#fff;font-family:inherit;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid rgba(21,65,138,.2);border-color:var(--navy)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{padding:10px 18px;border:0;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600;font-family:inherit}
+  .btn-primary{background:#0f172a;color:#C5A059}
+  .btn-secondary{background:#6c757d;color:#fff}
+  .btn-print{background:#198754;color:#fff}
+  button:hover{opacity:.9}
+  .lang-switch{display:inline-flex;background:#eef0f3;border-radius:8px;padding:3px;gap:2px;margin-inline-start:auto}
+  .lang-switch button{padding:7px 18px;border-radius:6px;background:transparent;color:#666;font-size:13px;font-weight:700}
+  .lang-switch button.active{background:#0f172a;color:#C5A059}
+
+  /* ===================== A4 VOUCHER ===================== */
+  .doc-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 0}
+  .view-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 10px 0}
+  .grow{display:grid;grid-template-columns:120px 1fr 1fr 34px;gap:6px;margin-bottom:6px}
+  .grow .g-del{border:1px solid #d7d7d7;background:#fff;border-radius:6px;cursor:pointer;
+                color:#b33;font-size:16px;line-height:1;padding:0}
+  .grow .g-del:hover{background:#fdeaea}
+  .grow.krow{grid-template-columns:120px 1fr 1fr 74px 34px}
+  .room-box{border:1px solid #e3e6ee;border-radius:8px;background:#fbfcfe;padding:9px 10px 4px;margin-bottom:8px}
+  .room-head{display:flex;align-items:baseline;gap:8px;margin-bottom:7px;font-size:12.5px;
+             font-weight:700;color:var(--navy)}
+  .room-head .cap{font-weight:600;color:#8a8a8a;font-size:11px}
+  .gl li.rh{display:block;font-size:8.6px;font-weight:700;color:var(--navy);letter-spacing:.3px;
+            padding:1.6mm 0 .8mm;border-bottom:1px solid var(--line);text-transform:uppercase}
+  .log-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .log-head h2{font-size:17px;margin:0;color:var(--navy);flex-shrink:0}
+  .log-head input{flex:1;min-width:180px}
+  .log-wrap{overflow-x:auto}
+  table.log{width:100%;border-collapse:collapse;font-size:13px}
+  table.log td{padding:9px 8px;border-bottom:1px solid #eee;vertical-align:middle}
+  table.log tr:hover{background:#fafbfe}
+  .log-ref{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-weight:700;color:var(--navy);white-space:nowrap}
+  .log-at{color:#888;font-size:11.5px;white-space:nowrap}
+  .log-amt{white-space:nowrap;font-weight:700;color:#1a1a1a}
+  .log-act{white-space:nowrap;text-align:end}
+  .log-act button{border:1px solid #d7d7d7;background:#fff;border-radius:6px;padding:5px 10px;
+                  cursor:pointer;font-size:12px;font-family:inherit;margin-inline-start:4px}
+  .log-act button:hover{background:#f1f3f9}
+  .log-act .del{color:#b33}
+  .log-empty{color:#888;font-size:13px;text-align:center;padding:10px 0;margin:0}
+  @media (max-width:560px){
+    .grow{grid-template-columns:1fr 1fr 34px}
+    .grow.krow{grid-template-columns:1fr 1fr 74px 34px}
+    .grow .g-title{grid-column:1/-1}
+  }
+  body.view-only .panel, body.view-only h1{display:none}
+  .voucher{
+    width:210mm;min-height:297mm;background:#fff;position:relative;
+    padding:9mm 11mm 7.5mm;color:var(--ink);font-size:10px;line-height:1.55;
+    box-shadow:0 6px 26px rgba(15,23,42,.14);
+    display:flex;flex-direction:column;
+  }
+  .voucher[data-lang="ar"]{direction:rtl;font-family:'Cairo','Tahoma',sans-serif}
+  .voucher[data-lang="en"]{direction:ltr;font-family:'Segoe UI',Arial,sans-serif}
+  .voucher b{color:#1a1a1a;font-weight:700}
+
+  /* ---------- Masthead ---------- */
+  .mast{display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;margin-bottom:4mm}
+  .mast-logos{flex-shrink:0;display:flex;align-items:center;gap:4mm}
+  /* Imagine mark. The artwork is a square on its own white ground, so the
+     layered shadow the Alyame falcon carries would only outline that square. */
+  .lg-main{height:38mm;width:auto;max-width:70mm;object-fit:contain;display:block}
+  /* Partner lockup — the Alyame falcon, opposite edge from the Imagine mark */
+  .partner{display:flex;align-items:center;gap:2.5mm;padding-bottom:2mm;margin-bottom:1mm;
+           border-bottom:1px solid var(--line)}
+  .partner-k{font-size:7px;color:#8a8a8a;font-weight:700;letter-spacing:1.4px;
+             text-transform:uppercase;white-space:nowrap}
+  .lg-alt{height:24mm;width:auto;max-width:48mm;object-fit:contain;display:block}
+
+  .mast-right{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:2.5mm}
+  .agency{font-size:9px;line-height:1.75;text-align:right;direction:ltr}
+  .voucher[data-lang="ar"] .agency{text-align:left}
+  .agency b{color:#1a1a1a}
+  .agency span{color:#555}
+
+  .bkline{text-align:right;direction:ltr}
+  .voucher[data-lang="ar"] .bkline{text-align:left}
+  .ref-k{font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8a8a8a}
+  /* A monospace face gives the reference the look of a ticket number and keeps
+     the digits on a fixed pitch, which is what makes it readable at a glance. */
+  .ref-no{font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+          font-size:15.5px;font-weight:700;color:var(--navy);letter-spacing:1px;line-height:1.05;
+          margin:.4mm 0 .9mm}
+  .ref-st{display:inline-block;font-size:8px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+          color:#fff;background:var(--gold);padding:.7mm 2.6mm;border-radius:2px}
+  .ref-st.st-confirmed{background:#1d7a4c}
+  .ref-st.st-cancelled{background:#b3261e}
+  .bkconf{text-align:right;direction:ltr;margin-top:.4mm;line-height:1.3}
+  .voucher[data-lang="ar"] .bkconf{text-align:left}
+  .conf-k{display:block;font-size:7.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#8a8a8a}
+  .conf-no{font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+           font-size:12.5px;font-weight:700;color:#1a1a1a;letter-spacing:.9px}
+  /* The two reference codes are typed from a hotel email; a fixed pitch makes a
+     mistyped 0/O or 1/l visible while entering them, not after printing. */
+  #ref,#confirm{font-family:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"Courier New",monospace;
+                font-weight:700;letter-spacing:.6px}
+  .bksub{font-size:8.5px;color:#444;text-align:right;direction:ltr;line-height:1.7}
+  .voucher[data-lang="ar"] .bksub{text-align:left}
+  .bksub b{color:#1a1a1a}
+  .qrow{display:flex;align-items:flex-start;gap:4mm;justify-content:flex-end}
+  .voucher[data-lang="ar"] .qrow{justify-content:flex-start;flex-direction:row-reverse}
+  /* The QR carries the whole booking inside the link, so it needs real estate
+     to stay scannable — the sidebar has the room the masthead never had. */
+  .qr-blk{text-align:center;border:1px solid var(--line);padding:3mm 2mm 2.4mm;background:#fff}
+  .qr-blk canvas{width:34mm;height:34mm;display:block;margin:0 auto}
+  .qr-blk p{font-size:7.5px;color:#555;margin:1.6mm 0 0;font-weight:600;line-height:1.4}
+
+  /* ---------- Columns ---------- */
+  .cols{display:grid;grid-template-columns:1fr 56mm;gap:8mm;flex:1;align-items:start}
+
+  /* ---------- Section head (GTE style) ---------- */
+  .sh{display:flex;align-items:center;gap:2mm;color:var(--navy);
+      font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin-bottom:2mm}
+  .sh svg{width:4mm;height:4mm;fill:var(--navy);flex-shrink:0}
+  .sh::after{content:'';flex:1;height:1px;background:var(--line);margin-inline-start:3mm}
+  .blk{margin-bottom:4.1mm}
+  .blk:last-child{margin-bottom:0}
+
+  /* ---------- Hotel ---------- */
+  .hbar{background:var(--bar);color:#fff;padding:3mm 4mm;display:flex;align-items:center;gap:4mm}
+  .hbar .nm{font-size:12px;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
+  .hbar .st{color:#f5a623;font-size:11px;letter-spacing:2.5px;flex-shrink:0}
+
+  table.dt{width:100%;border-collapse:collapse}
+  table.dt td{border:1px solid var(--line);padding:3mm 4mm;font-size:10px;background:var(--cell);vertical-align:middle}
+
+  .haddr{display:flex;gap:4mm;margin-top:3.5mm;align-items:flex-start}
+  .hphoto{width:34mm;height:22mm;flex-shrink:0;border:1px solid var(--line);overflow:hidden;
+          background:linear-gradient(135deg,#eceae2,#f6f4ee);display:flex;align-items:center;justify-content:center}
+  .hphoto svg{width:11mm;height:11mm;fill:#b4ab93}
+  .hphoto img{width:100%;height:100%;object-fit:cover;display:block}
+  .haddr-body{flex:1;font-size:10px;line-height:1.85}
+
+  .plainline{font-size:10.5px;color:var(--ink)}
+
+  .gl{margin:0;padding:0;list-style:none}
+  .gl li{display:flex;gap:2.5mm;font-size:10px;padding:1.3mm 0;border-bottom:1px solid #eee}
+  .gl li:last-child{border-bottom:0}
+  .gl .n{color:var(--gold);font-weight:700;flex-shrink:0;min-width:5mm}
+
+  .terms{font-size:8.5px;line-height:1.55;color:#4a4a4a;text-align:justify}
+  .terms p{margin:0 0 1.1mm}
+
+  /* ---------- Sidebar ---------- */
+  .sb{font-size:9.5px;line-height:1.85;color:var(--ink)}
+  .sb b{color:#1a1a1a}
+  .sb .ltr{direction:ltr;display:inline-block;unicode-bidi:embed}
+  .sb-blk{margin-bottom:5.5mm}
+
+  /* ---------- Footer ---------- */
+  .foot{margin-top:auto;padding-top:3mm;border-top:1px solid var(--line);
+        display:flex;align-items:flex-end;justify-content:space-between;gap:6mm;font-size:8.5px;color:#666}
+  .foot .sig .k{color:#777;font-weight:700;font-size:8px}
+  .foot .sig .nm{font-size:11px;color:#1a1a1a;font-weight:700;margin:.6mm 0}
+  .foot .sig .em{font-size:8.5px;color:#555;direction:ltr}
+  .foot .sig .ln{border-top:1px solid #aaa;width:44mm;margin-top:3mm;padding-top:.8mm;font-style:italic;font-size:8px}
+  .foot .eco{display:flex;align-items:center;gap:1.8mm;color:#55a05c;font-size:8.5px;flex:1;justify-content:center}
+  .foot .eco svg{width:3.5mm;height:3.5mm;fill:#55a05c;flex-shrink:0}
+  .foot .pg{text-align:end;flex-shrink:0;line-height:1.75}
+  .foot .pg b{color:#1a1a1a}
+
+  /* ---------- Price page ---------- */
+  .ptab{width:100%;border-collapse:collapse;table-layout:fixed}
+  .ptab td:first-child{width:58%}
+  .ptab td{padding:4.5mm 0;border-bottom:1px solid var(--line);font-size:12px;font-weight:700;color:#1a1a1a}
+  .ptab td.amt{text-align:end;font-size:16px;color:var(--navy);white-space:nowrap}
+  .ptab td.pay{text-align:end;font-size:11px;color:var(--gold)}
+  .foot-slot{margin-top:auto}
+  .page2 .mast{margin-bottom:9mm}
+  .qrbox2{text-align:center;flex-shrink:0}
+  .qrbox2 img{width:22mm;height:22mm;display:block}
+  .qrbox2 p{font-size:7px;color:#555;margin:.8mm 0 0;font-weight:600}
+
+  @media print{
+    @page{size:A4;margin:0}
+    html,body{background:#fff !important;margin:0;padding:0}
+    .panel,h1,.no-print{display:none !important}
+    /* .app's 16px padding sits above and below the sheets: it shifts sheet 1
+       past the bottom of its page and adds one more after the last. */
+    .app{max-width:none !important;margin:0 !important;padding:0 !important}
+    /* display:contents drops the wrapper's own box: as a block it kept ~14px of
+       slack past the last sheet, which tipped the flow onto an extra page. */
+    .doc-wrap{display:contents}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+    /* min-height:297mm from the screen rule outlives `height` and makes each
+       sheet a millimetre taller than its page, which spills a blank page. */
+    .voucher{box-shadow:none !important;margin:0 !important;width:210mm !important;
+             min-height:0 !important;height:296mm !important;overflow:hidden}
+    .voucher + .voucher{page-break-before:always;break-before:page}
+    /* Each sheet is one indivisible page: without this the footer, sitting at
+       the very bottom of the box, gets fragmented onto a page of its own if the
+       printable area ends up even a hair shorter than the sheet. */
+    .voucher{page-break-inside:avoid;break-inside:avoid}
+    /* Belt and braces: taking the footer out of the flow means nothing inside a
+       clipped, fixed-height sheet can push a break at all. */
+    .voucher > .foot, .voucher > .foot-slot{position:absolute;inset-inline:11mm;bottom:7.5mm;margin-top:0 !important}
+    .blk,.sb-blk,table.dt,.hbar,.haddr,.foot,.mast{page-break-inside:avoid;break-inside:avoid}
+  }
+
+  /* Keep the voucher a fixed A4 document on every screen — scroll instead of reflow,
+     so what you see is exactly what prints. */
+  @media (max-width:880px){
+    .doc-wrap{align-items:flex-start;overflow-x:auto;padding:18px 0}
+    .voucher{flex:0 0 auto}
+  }
+</style>
+</head>
+<body data-lang="ar">
+<div class="app">
+  <h1 class="no-print" id="ui_title">نظام إصدار قسائم الحجز الفندقي</h1>
+
+  <div class="panel no-print">
+    <div class="grid">
+      <div><label id="lbl_ref">مرجع الحجز</label><input id="ref" placeholder="MR-2026-0001"/></div>
+      <div><label id="lbl_confirm">رقم التأكيد من الفندق</label><input id="confirm" placeholder="HTL-CONF-XXXXXX"/></div>
+      <div><label id="lbl_status">الحالة</label>
+        <select id="status">
+          <option value="confirmed" id="opt_confirmed">مؤكد</option>
+          <option value="pending" id="opt_pending">قيد المراجعة</option>
+          <option value="cancelled" id="opt_cancelled">ملغي</option>
+        </select>
+      </div>
+      <div><label id="lbl_hotel_in">اسم الفندق</label>
+        <input id="hotel" list="hotels_dl" autocomplete="off"/>
+        <datalist id="hotels_dl"></datalist>
+      </div>
+      <div><label id="lbl_stars_in">تصنيف النجوم</label>
+        <select id="stars">
+          <option value="5">★★★★★</option>
+          <option value="4">★★★★</option>
+          <option value="3">★★★</option>
+          <option value="0">بدون</option>
+        </select>
+      </div>
+      <div><label id="lbl_loc_in">عنوان الفندق</label><input id="loc"/></div>
+      <div><label id="lbl_zone_in">المدينة / المنطقة</label><input id="zone"/></div>
+      <div><label id="lbl_hphone_in">هاتف الفندق</label><input id="hphone" dir="ltr"/></div>
+      <div style="grid-column:span 2">
+        <label id="lbl_hpic_in">صورة الفندق</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="hpicurl" dir="ltr" placeholder="https://... رابط صورة" style="flex:1"/>
+          <button type="button" id="btn_pic" class="btn-secondary" style="padding:8px 14px;white-space:nowrap" onclick="document.getElementById('hpicfile').click()">ملف</button>
+          <button type="button" id="btn_picx" class="btn-secondary" style="padding:8px 12px" onclick="clearPhoto()" title="مسح">&times;</button>
+        </div>
+        <input id="hpicfile" type="file" accept="image/*" style="display:none"/>
+        <div id="pic_hint" style="font-size:11px;color:#777;margin-top:4px"></div>
+      </div>
+      <div><label id="lbl_checkin_in">تاريخ الدخول</label><input id="checkin" type="date"/></div>
+      <div><label id="lbl_checkout_in">تاريخ الخروج</label><input id="checkout" type="date"/></div>
+      <div><label id="lbl_nights_in">عدد الليالي</label><input id="nights" type="number" min="1"/></div>
+      <div><label id="lbl_rooms_in">عدد الغرف</label><input id="rooms" type="number" min="1" value="1"/></div>
+      <div><label id="lbl_adults_in">عدد البالغين</label><input id="adults" type="number" min="1" value="1"/></div>
+      <!-- Both are derived from the child rows below and kept only so storage,
+           the occupancy line and the QR link carry on unchanged. -->
+      <input id="children" type="hidden" value="0"/>
+      <input id="cages" type="hidden"/>
+      <div><label id="lbl_roomtype_in">نوع الغرفة</label>
+        <select id="roomtype">
+          <optgroup id="og_occ" label="حسب الإشغال">
+            <option value="single" id="opt_r_single">غرفة مفردة</option>
+            <option value="double" id="opt_r_double" selected>غرفة مزدوجة</option>
+            <option value="twin"   id="opt_r_twin">غرفة بسريرين</option>
+            <option value="triple" id="opt_r_triple">غرفة ثلاثية</option>
+            <option value="quad"   id="opt_r_quad">غرفة رباعية</option>
+            <option value="family" id="opt_r_family">غرفة عائلية</option>
+          </optgroup>
+          <optgroup id="og_cat" label="حسب الفئة">
+            <option value="standard" id="opt_r_standard">غرفة ستاندرد</option>
+            <option value="superior" id="opt_r_superior">غرفة سوبيريور</option>
+            <option value="deluxe"   id="opt_r_deluxe">غرفة ديلوكس</option>
+            <option value="exec"     id="opt_r_exec">غرفة تنفيذية</option>
+          </optgroup>
+          <optgroup id="og_suite" label="الأجنحة">
+            <option value="jsuite" id="opt_r_jsuite">جناح جونيور</option>
+            <option value="suite"  id="opt_r_suite">جناح</option>
+            <option value="esuite" id="opt_r_esuite">جناح تنفيذي</option>
+            <option value="royal"  id="opt_r_royal">جناح ملكي</option>
+          </optgroup>
+          <option value="other" id="opt_r_other">أخرى — كتابة يدوية</option>
+        </select>
+      </div>
+      <div id="room_wrap" style="display:none"><label id="lbl_room_in">تفاصيل الغرفة</label><input id="room"/></div>
+      <div><label id="lbl_mealplan_in">نظام الوجبات</label>
+        <select id="mealplan">
+          <option value="ro"    id="opt_m_ro">بدون وجبات — إقامة فقط</option>
+          <option value="bb"    id="opt_m_bb" selected>إفطار</option>
+          <option value="hb"    id="opt_m_hb">نصف إقامة — إفطار وعشاء</option>
+          <option value="fb"    id="opt_m_fb">إقامة كاملة — إفطار وغداء وعشاء</option>
+          <option value="ai"    id="opt_m_ai">شامل جميع الوجبات</option>
+          <option value="uai"   id="opt_m_uai">شامل فاخر</option>
+          <option value="other" id="opt_m_other">أخرى — كتابة يدوية</option>
+        </select>
+      </div>
+      <div id="meals_wrap" style="display:none"><label id="lbl_meals_in">تفاصيل الوجبات</label><input id="meals"/></div>
+      <div style="grid-column:1/-1">
+        <label id="lbl_guest_in">أسماء النزلاء</label>
+        <div id="guest_rows"></div>
+        <button type="button" class="btn-secondary" id="btn_addguest" style="padding:7px 14px;margin-top:2px"
+                onclick="addGuestRow(true)">+ إضافة نزيل</button>
+        <textarea id="guest" style="display:none"></textarea>
+      </div>
+      <div style="grid-column:1/-1">
+        <label id="lbl_kids_in">الأطفال</label>
+        <div id="kid_rows"></div>
+        <button type="button" class="btn-secondary" id="btn_addkid" style="padding:7px 14px;margin-top:2px"
+                onclick="addKidRow(true)">+ إضافة طفل</button>
+        <textarea id="kids" style="display:none"></textarea>
+      </div>
+      <div><label id="lbl_issued_in">تاريخ إصدار القسيمة</label><input id="issued" type="date"/></div>
+      <div><label id="lbl_price_in">السعر الإجمالي</label><input id="price" dir="ltr" placeholder="0.00"/></div>
+      <div><label id="lbl_currency_in">العملة</label>
+        <select id="currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="EGP">EGP</option>
+          <option value="LYD">LYD</option>
+          <option value="SAR">SAR</option>
+          <option value="AED">AED</option>
+        </select>
+      </div>
+      <div><label id="lbl_paystat_in">حالة الدفع</label>
+        <select id="paystat">
+          <option value="" id="opt_pay_none">بدون إظهار</option>
+          <option value="paid" id="opt_pay_paid">مدفوع</option>
+          <option value="unpaid" id="opt_pay_unpaid">غير مدفوع</option>
+          <option value="partial" id="opt_pay_partial">مدفوع جزئياً</option>
+        </select>
+      </div>
+      <div><label id="lbl_priceshow_in">عرض السعر في القسيمة</label>
+        <select id="priceshow">
+          <option value="yes" id="opt_ps_yes">يظهر — ورقة سعر منفصلة</option>
+          <option value="no" id="opt_ps_no">لا يظهر</option>
+        </select>
+      </div>
+      <div><label id="lbl_issuer_in">الموظف المختص</label>
+        <select id="issuer">
+          <option value="Basent">Basent</option>
+          <option value="Marwa">Marwa</option>
+        </select>
+      </div>
+      <div style="grid-column:1/-1"><label id="lbl_notes_in">ملاحظات إضافية (اختياري)</label><textarea id="xnotes" rows="2"></textarea></div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="btn_gen" onclick="issueVoucher()">توليد القسيمة</button>
+      <button class="btn-print" id="btn_print" onclick="window.print()">طباعة / PDF</button>
+      <button class="btn-secondary" id="btn_log" onclick="toggleLog()">السجل</button>
+      <button class="btn-secondary" id="btn_reset" onclick="resetForm()">مسح</button>
+      <button id="btnInstall" class="btn-primary" style="display:none;background:#198754;color:#fff" onclick="installApp()">تثبيت</button>
+      <div class="lang-switch">
+        <button id="btnAr" class="active" onclick="setLang('ar')">العربية</button>
+        <button id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="log_panel" style="display:none">
+    <div class="log-head">
+      <h2 id="log_title">سجل القسائم الصادرة</h2>
+      <input id="log_q" placeholder="بحث بالمرجع أو الفندق أو النزيل" oninput="renderLog()"/>
+      <button class="btn-secondary" id="btn_log_csv" onclick="exportLog()">تصدير CSV</button>
+      <button class="btn-secondary" id="btn_log_clear" onclick="clearLog()">مسح السجل</button>
+    </div>
+    <div class="log-wrap"><table class="log"><tbody id="log_rows"></tbody></table></div>
+    <p class="log-empty" id="log_empty">لا توجد قسائم في السجل بعد.</p>
+  </div>
+
+  <div class="view-bar no-print" id="view-bar" style="display:none">
+    <button class="btn-print" id="btn_view_print" onclick="window.print()">طباعة / PDF</button>
+    <button class="btn-secondary" id="btn_view_edit" onclick="leaveViewMode()">فتح نسخة للتحرير</button>
+  </div>
+
+  <div class="doc-wrap">
+    <div class="voucher" id="doc" data-lang="ar">
+
+      <!-- ===== MASTHEAD ===== -->
+      <div class="mast">
+        <div class="mast-logos">
+          <img src="imagine-logo.svg" alt="Imagine Travel" class="lg-main"/>
+        </div>
+        <div class="mast-right">
+          <div class="partner">
+            <span class="partner-k" id="d_k_partner">In partnership with</span>
+            <img src="logo.png" alt="Alyame Travel &amp; Tourism" class="lg-alt"/>
+          </div>
+          <div class="agency">
+            <div><b id="d_k_name">Name</b>: <span id="d_co">IMAGINE TRAVEL</span></div>
+            <div><b id="d_k_addr2">Address</b>: <span id="d_addr2">—</span></div>
+            <div><b id="d_k_city">City</b>: <span id="d_city">—</span></div>
+            <div><b id="d_k_country">Country</b>: <span id="d_country">—</span></div>
+            <div><b id="d_k_phone">Phone</b>: <span>+20 110 110 9022</span></div>
+          </div>
+          <div class="qrow">
+            <div>
+              <div class="bkline">
+                <div class="ref-k" id="d_k_booking">Booking reference</div>
+                <div class="ref-no" id="d_ref">—</div>
+                <span class="ref-st st-confirmed" id="d_status_txt">Confirmed</span>
+              </div>
+              <div class="bksub"><b id="d_k_issued">Issued at</b>: <span id="d_issued">—</span></div>
+              <div class="bkconf"><span class="conf-k" id="d_k_conf">Confirmation</span>
+                <span class="conf-no" id="d_conf">—</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BODY ===== -->
+      <div class="cols">
+        <div class="main">
+
+          <!-- HOTEL -->
+          <div class="blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+              <span id="d_k_hotel">HOTEL</span>
+            </div>
+            <div class="hbar">
+              <span class="nm" id="d_hotel">—</span>
+              <span class="st" id="d_stars">★★★★★</span>
+            </div>
+            <table class="dt">
+              <tr>
+                <td style="width:34%"><b id="d_k_in">Arrival date</b>: <span id="d_in">—</span></td>
+                <td style="width:34%"><b id="d_k_out">Departure date</b>: <span id="d_out">—</span></td>
+                <td><b id="d_k_nights">Nights</b>: <span id="d_nights">—</span></td>
+              </tr>
+            </table>
+            <div class="haddr">
+              <div class="hphoto">
+                <img id="d_hpic" alt="" style="display:none"/>
+                <svg id="d_hpic_ph" viewBox="0 0 24 24"><path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4z"/></svg>
+              </div>
+              <div class="haddr-body">
+                <div><b id="d_k_addr">Hotel Address</b>: <span id="d_loc">—</span></div>
+                <div><b id="d_k_zone">Zone</b>: <span id="d_zone">—</span></div>
+                <div><b id="d_k_hphone">Phone</b>: <span id="d_hphone" dir="ltr">—</span></div>
+                <div><b id="d_k_roomtype">Room type</b>: <span id="d_room">—</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOMS -->
+          <div class="blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M19 7h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4zM7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3z"/></svg>
+              <span id="d_k_rooms">ROOMS</span>
+            </div>
+            <div class="plainline" id="d_roomsline">—</div>
+          </div>
+
+          <!-- GUESTS -->
+          <div class="blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              <span id="d_k_guests">GUESTS</span>
+            </div>
+            <ul class="gl" id="d_guests"><li>—</li></ul>
+          </div>
+
+          <!-- SUPPLEMENTS -->
+          <div class="blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+              <span id="d_k_supp">SUPPLEMENTS</span>
+            </div>
+            <div class="plainline" id="d_supp">—</div>
+          </div>
+
+          <!-- OTHERS -->
+          <div class="blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+              <span id="d_k_others">OTHERS</span>
+            </div>
+            <div class="terms" id="d_terms"></div>
+          </div>
+
+        </div>
+
+        <!-- ===== SIDEBAR ===== -->
+        <div class="side">
+          <div class="sb-blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span id="d_k_holder">BOOKING HOLDER</span>
+            </div>
+            <div class="sb">
+              <div><b id="d_k_hname">Booking holder name</b>: <span id="d_holder">—</span></div>
+            </div>
+          </div>
+
+          <div class="sb-blk">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.25l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.58l2.2-2.21c.28-.27.36-.66.25-1.01C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+              <span id="d_k_contact">CONTACT</span>
+            </div>
+            <div class="sb">
+              <div><b id="d_k_cname">Name</b>: <span id="d_cname">IMAGINE TRAVEL</span></div>
+              <div><b id="d_k_caddr">Address</b>: <span id="d_caddr">—</span></div>
+              <div><b class="ltr">Egypt</b>: <span class="ltr">+20 110 110 9022</span></div>
+              <div><span class="ltr">+20 101 785 7655 &middot; +20 114 337 7200</span></div>
+              <div><b class="ltr">Libya</b>: <span class="ltr">+218 91 325 7652</span></div>
+              <div><b id="d_k_cmail">Email</b>: <span class="ltr">info@imaginetravelegypt.com</span></div>
+            </div>
+          </div>
+
+          <div class="sb-blk qr-blk">
+            <canvas id="qr"></canvas>
+            <p id="d_k_qr">Scan to view this booking</p>
+          </div>
+
+          <div class="sb-blk" id="xnotes-blk" style="display:none">
+            <div class="sh">
+              <svg viewBox="0 0 24 24"><path d="M3 18h12v-2H3v2zM3 6v2h18V6H3zm0 7h18v-2H3v2z"/></svg>
+              <span id="d_k_xnotes">NOTES</span>
+            </div>
+            <div class="sb" id="d_xnotes"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FOOTER ===== -->
+      <div class="foot">
+        <div class="sig">
+          <div class="k" id="d_k_issuer">Issued by</div>
+          <div class="nm" id="d_issuer">—</div>
+          <div class="em" id="d_issuer_email"></div>
+          <div class="ln" id="d_k_sig">Authorized Signature</div>
+        </div>
+        <div class="eco">
+          <svg viewBox="0 0 24 24"><path d="M6.05 8.05a7 7 0 0 0-.02 9.9c1.47-3.4 4.09-6.24 7.37-7.95-2.6 2.17-4.52 5.08-5.5 8.34a6.99 6.99 0 0 0 8.02-1.35c2.5-2.5 3.03-8.22 3.37-10.82.04-.3-.2-.55-.5-.51-2.6.34-8.32.87-10.82 3.37z"/></svg>
+          <span id="d_k_eco">Please consider your environmental responsibility</span>
+        </div>
+        <div class="pg">
+          <div><b id="d_foot_co">ALYAME TRAVEL &amp; TOURISM</b></div>
+          <div id="d_foot_note">Electronically generated · No signature required</div>
+          <div id="d_foot_page">page 1 / 1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PAGE 2 — PRICE ===== -->
+    <div class="voucher page2" id="doc2" data-lang="ar" style="display:none">
+      <div class="mast-slot" id="mast2"></div>
+      <div class="blk">
+        <div class="sh">
+          <svg viewBox="0 0 24 24"><path d="M3 2v20l2.5-1.5L8 22l2.5-1.5L13 22l2.5-1.5L18 22l2.5-1.5L21 22V2l-2.5 1.5L16 2l-2.5 1.5L11 2 8.5 3.5 6 2zm14 7H7V7h10zm0 4H7v-2h10zm-4 4H7v-2h6z"/></svg>
+          <span id="d2_k_price">Booking total price</span>
+        </div>
+        <table class="ptab">
+          <tr>
+            <td id="d2_k_total">Total price</td>
+            <td class="amt"><bdi id="d2_total">—</bdi></td>
+          </tr>
+          <tr id="d2_payrow">
+            <td id="d2_k_pay">Payment status</td>
+            <td class="pay" id="d2_pay"></td>
+          </tr>
+        </table>
+      </div>
+      <div class="foot-slot" id="foot2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  let lang = 'ar';
+
+  const store = { ar:{}, en:{} };
+  const TEXT_FIELDS = ['hotel','loc','zone','guest','kids','room','meals','xnotes'];
+  const SHARED_FIELDS = ['ref','confirm','status','stars','hphone','checkin','checkout','nights','rooms','adults','children','cages','issuer','hpicurl','issued','price','currency','paystat','priceshow','mealplan','roomtype'];
+  let hotelPhoto = '';   // data URL of an uploaded file, when one is used
+  let viewMode = false;  // opened from a QR link: show only, never touch saved drafts
+  let hasPrice = false;  // a price was entered, so the voucher carries a second sheet
+
+  const STAFF_EMAIL = {
+    Basent:'Operation2@imaginetravelegypt.com',
+    Marwa:'Operation3@imaginetravelegypt.com'
+  };
+
+  const T = {
+    ar:{
+      page_title:'ايمجين ترافيل — نظام إصدار قسائم الحجز الفندقي',
+      form:{ ref:'مرجع الحجز', confirm:'رقم التأكيد من الفندق', status:'الحالة',
+        hotel:'اسم الفندق', stars:'تصنيف النجوم', loc:'عنوان الفندق', zone:'المدينة / المنطقة', hphone:'هاتف الفندق',
+        guest:'أسماء النزلاء', addguest:'+ إضافة نزيل', room_n:n=>'الغرفة '+n, roomtype:'نوع الغرفة', room:'تفاصيل الغرفة', checkin:'تاريخ الدخول', checkout:'تاريخ الخروج',
+        nights:'عدد الليالي', rooms:'عدد الغرف', adults:'عدد البالغين',
+        kids:'الأطفال', addkid:'+ إضافة طفل', hpic:'صورة الفندق',
+        mealplan:'نظام الوجبات', meals:'تفاصيل الوجبات',
+        issued:'تاريخ إصدار القسيمة', price:'السعر الإجمالي', currency:'العملة', paystat:'حالة الدفع',
+        priceshow:'عرض السعر في القسيمة',
+        issuer:'الموظف المختص', xnotes:'ملاحظات إضافية (اختياري)',
+        gen:'توليد القسيمة', print:'طباعة / PDF', reset:'مسح', install:'تثبيت' },
+      ph:{ ref:'MR-2026-0001', confirm:'HTL-CONF-XXXXXX', hotel:'فندق ريجنسي بالاس',
+        loc:'شارع العروبة، مصر الجديدة، القاهرة', zone:'محافظة القاهرة', hphone:'+20 2 2696 0000',
+        guest:'MOHAMED AHMED ALI\nSARA MOHAMED', room:'جناح ملكي', meals:'إفطار بوفيه',
+        nights:'تلقائي' },
+      status_opt:{ confirmed:'مؤكد', pending:'قيد المراجعة', cancelled:'ملغي' },
+      pay_opt:{ none:'بدون إظهار', paid:'مدفوع', unpaid:'غير مدفوع', partial:'مدفوع جزئياً' },
+      show_opt:{ yes:'يظهر — ورقة سعر منفصلة', no:'لا يظهر' },
+      title_opt:{ mr:'السيد', mrs:'السيدة', ms:'الآنسة', mstr:'الطفل', dr:'الدكتور' },
+      kid_opt:{ mstr:'الطفل', miss:'الطفلة' },
+      log:{ title:'سجل القسائم الصادرة', btn:'السجل', q:'بحث بالمرجع أو الفندق أو النزيل',
+            csv:'تصدير CSV', clear:'مسح السجل', empty:'لا توجد قسائم في السجل بعد.',
+            none:'لا نتائج مطابقة للبحث.', open:'فتح', edit:'تعديل', del:'حذف',
+            confirm:'سيتم مسح كل القسائم من السجل. متابعة؟',
+            saved:n=>`حُفظت في السجل (${n})` },
+      room_grp:{ occ:'حسب الإشغال', cat:'حسب الفئة', suite:'الأجنحة' },
+      room_opt:{ single:'غرفة مفردة', double:'غرفة مزدوجة', twin:'غرفة بسريرين',
+                 triple:'غرفة ثلاثية', quad:'غرفة رباعية', family:'غرفة عائلية',
+                 standard:'غرفة ستاندرد', superior:'غرفة سوبيريور', deluxe:'غرفة ديلوكس',
+                 exec:'غرفة تنفيذية', jsuite:'جناح جونيور', suite:'جناح',
+                 esuite:'جناح تنفيذي', royal:'جناح ملكي', other:'أخرى — كتابة يدوية' },
+      meal_opt:{ ro:'بدون وجبات — إقامة فقط', bb:'إفطار', hb:'نصف إقامة — إفطار وعشاء',
+                 fb:'إقامة كاملة — إفطار وغداء وعشاء', ai:'شامل جميع الوجبات', uai:'شامل فاخر',
+                 other:'أخرى — كتابة يدوية' },
+      gph:{ first:'الاسم الأول', last:'اسم العائلة', age:'العمر' },
+      doc:{
+        co:'ايمجين ترافيل',
+        k_name:'الاسم', k_addr2:'العنوان', k_city:'المدينة', k_country:'الدولة', k_phone:'الهاتف',
+        k_partner:'بالشراكة مع',
+        addr2:'القاهرة', city:'القاهرة', country:'مصر',
+        caddr:'القاهرة، مصر',
+        booking:'مرجع الحجز', issued:'تاريخ الإصدار', conf:'رقم التأكيد', qr:'امسح الرمز لعرض الحجز',
+        hotel:'الفندق', in:'تاريخ الدخول', out:'تاريخ الخروج', nights:'الليالي',
+        addr:'عنوان الفندق', zone:'المنطقة', hphone:'الهاتف', roomtype:'نوع الغرفة',
+        rooms:'الغرف', guests:'النزلاء', supp:'الوجبات والخدمات', others:'شروط وأحكام',
+        holder:'صاحب الحجز', hname:'اسم صاحب الحجز',
+        contact:'جهة الاتصال', cname:'الاسم', k_caddr:'العنوان', cmail:'الإيميل', xnotes:'ملاحظات',
+        price:'إجمالي قيمة الحجز', k_total:'السعر الإجمالي', k_pay:'حالة الدفع',
+        title:{ mr:'السيد', mrs:'السيدة', ms:'الآنسة', mstr:'الطفل', miss:'الطفلة', dr:'د.' },
+        age_f:a=>{ const n=parseInt(a,10); if(isNaN(n)) return a;
+                   return n===1?'سنة':n===2?'سنتان':(n>=3&&n<=10)?`${n} سنوات`:`${n} سنة`; },
+        room_n:n=>'الغرفة '+n,
+        room:{ single:'غرفة مفردة', double:'غرفة مزدوجة', twin:'غرفة بسريرين',
+               triple:'غرفة ثلاثية', quad:'غرفة رباعية', family:'غرفة عائلية',
+               standard:'غرفة ستاندرد', superior:'غرفة سوبيريور', deluxe:'غرفة ديلوكس',
+               exec:'غرفة تنفيذية', jsuite:'جناح جونيور', suite:'جناح',
+               esuite:'جناح تنفيذي', royal:'جناح ملكي' },
+        meal:{ ro:'إقامة فقط — بدون وجبات', bb:'إفطار', hb:'نصف إقامة — إفطار وعشاء',
+               fb:'إقامة كاملة — إفطار وغداء وعشاء', ai:'شامل جميع الوجبات والمشروبات',
+               uai:'شامل فاخر — جميع الوجبات والمشروبات والخدمات' },
+        issuer:'صادرة عن', sig:'التوقيع المعتمد',
+        page_f:(i,n)=>`صفحة ${i} / ${n}`,
+        eco:'نرجو مراعاة المسؤولية البيئية',
+        foot_note:'وثيقة إلكترونية لا تحتاج إلى توقيع', foot_page:'صفحة 1 / 1',
+        nights_f:n=>`${n}`,
+        occ_f:(a,ch,ages,r,rt)=>{
+          const parts=[`${a} ${a===1?'بالغ':a===2?'بالغان':'بالغين'}`];
+          if(ch>0) parts.push(`${ch} ${ch===1?'طفل':ch===2?'طفلان':'أطفال'}${ages?` (${ages})`:''}`);
+          return `${r} × ${rt} — ` + parts.join(' · ');
+        },
+        terms_html:`
+          <p><b>1.</b> يُرجى تقديم هذه القسيمة مع هوية شخصية سارية عند الوصول إلى الفندق. قد يطلب الفندق بطاقة ائتمانية كضمان للمصاريف الإضافية عند تسجيل الدخول.</p>
+          <p><b>2.</b> وقت الدخول القياسي 2 ظهراً · وقت الخروج 12 ظهراً (حسب سياسة الفندق). أي رسوم إضافية مثل مواقف السيارات أو الخدمات الأخرى تُدفع مباشرة للفندق.</p>
+          <p><b>3.</b> في بعض الحجوزات، أي تعديل أو إلغاء يجب أن يتم قبل 48 ساعة من تاريخ الدخول على الأقل.</p>
+          <p><b>4.</b> هذه القسيمة غير قابلة للتحويل وصالحة فقط للنزلاء المذكورين أعلاه.</p>
+          <p><b>5.</b> بعض الحجوزات غير مستردّة القيمة بعد إصدار الفاوتشر.</p>
+          <p><b>6.</b> في حالة المغادرة المبكرة، تُطبّق رسوم الحجز كاملة ولا يحق المطالبة بأي استرداد.</p>
+          <p><b>7.</b> جميع الرسوم مغطاة في هذا الحجز باستثناء الضرائب الحكومية أو رسوم المنتجع (إن وُجدت) والتي تُدفع مباشرة للفندق عند الوصول.</p>`
+      }
+    },
+    en:{
+      page_title:'Imagine Travel — Hotel Voucher Issuing System',
+      form:{ ref:'Booking Reference', confirm:'Hotel Confirmation No.', status:'Status',
+        hotel:'Hotel Name', stars:'Star Rating', loc:'Hotel Address', zone:'City / Zone', hphone:'Hotel Phone',
+        guest:'Guest Names', addguest:'+ Add guest', room_n:n=>'Room '+n, roomtype:'Room Type', room:'Room details', checkin:'Check-in Date', checkout:'Check-out Date',
+        nights:'Nights', rooms:'Rooms', adults:'Adults',
+        kids:'Children', addkid:'+ Add child', hpic:'Hotel photo',
+        mealplan:'Meal plan', meals:'Meal details',
+        issued:'Voucher Issue Date', price:'Total Price', currency:'Currency', paystat:'Payment Status',
+        priceshow:'Show price on the voucher',
+        issuer:'Issued By', xnotes:'Additional Notes (optional)',
+        gen:'Generate Voucher', print:'Print / PDF', reset:'Reset', install:'Install' },
+      ph:{ ref:'MR-2026-0001', confirm:'HTL-CONF-XXXXXX', hotel:'Regency Palace Hotel',
+        loc:'Orouba Street, Heliopolis, Cairo', zone:'Cairo Governorate', hphone:'+20 2 2696 0000',
+        guest:'MOHAMED AHMED ALI\nSARA MOHAMED', room:'Royal Suite', meals:'Buffet Breakfast',
+        nights:'Auto' },
+      status_opt:{ confirmed:'Confirmed', pending:'Pending', cancelled:'Cancelled' },
+      pay_opt:{ none:'Do not show', paid:'Paid', unpaid:'Unpaid', partial:'Partially paid' },
+      show_opt:{ yes:'Show — separate price sheet', no:'Hide' },
+      title_opt:{ mr:'Mr.', mrs:'Mrs.', ms:'Ms.', mstr:'Mstr.', dr:'Dr.' },
+      kid_opt:{ mstr:'Boy', miss:'Girl' },
+      log:{ title:'Issued vouchers log', btn:'Log', q:'Search by reference, hotel or guest',
+            csv:'Export CSV', clear:'Clear log', empty:'No vouchers in the log yet.',
+            none:'Nothing matches that search.', open:'Open', edit:'Edit', del:'Delete',
+            confirm:'This clears every voucher from the log. Continue?',
+            saved:n=>`Saved to the log (${n})` },
+      room_grp:{ occ:'By occupancy', cat:'By category', suite:'Suites' },
+      room_opt:{ single:'Single Room', double:'Double Room', twin:'Twin Room',
+                 triple:'Triple Room', quad:'Quadruple Room', family:'Family Room',
+                 standard:'Standard Room', superior:'Superior Room', deluxe:'Deluxe Room',
+                 exec:'Executive Room', jsuite:'Junior Suite', suite:'Suite',
+                 esuite:'Executive Suite', royal:'Royal Suite', other:'Other — type it in' },
+      meal_opt:{ ro:'Room Only — no meals', bb:'Bed & Breakfast', hb:'Half Board — breakfast & dinner',
+                 fb:'Full Board — breakfast, lunch & dinner', ai:'All Inclusive', uai:'Ultra All Inclusive',
+                 other:'Other — type it in' },
+      gph:{ first:'First name', last:'Last name', age:'Age' },
+      doc:{
+        co:'IMAGINE TRAVEL',
+        k_name:'Name', k_addr2:'Address', k_city:'City', k_country:'Country', k_phone:'Phone',
+        k_partner:'In partnership with',
+        addr2:'Cairo', city:'Cairo', country:'Egypt',
+        caddr:'Cairo, Egypt',
+        booking:'Booking reference', issued:'Issued at', conf:'Confirmation', qr:'Scan to view this booking',
+        hotel:'HOTEL', in:'Arrival date', out:'Departure date', nights:'Nights',
+        addr:'Hotel Address', zone:'Zone', hphone:'Phone', roomtype:'Room type',
+        rooms:'ROOMS', guests:'GUESTS', supp:'SUPPLEMENTS', others:'OTHERS',
+        holder:'BOOKING HOLDER', hname:'Booking holder name',
+        contact:'CONTACT', cname:'Name', k_caddr:'Address', cmail:'Email', xnotes:'NOTES',
+        price:'Booking total price', k_total:'Total price', k_pay:'Payment status',
+        title:{ mr:'Mr.', mrs:'Mrs.', ms:'Ms.', mstr:'Mstr.', miss:'Miss', dr:'Dr.' },
+        age_f:a=>`${a} yrs`,
+        room_n:n=>'Room '+n,
+        room:{ single:'Single Room', double:'Double Room', twin:'Twin Room',
+               triple:'Triple Room', quad:'Quadruple Room', family:'Family Room',
+               standard:'Standard Room', superior:'Superior Room', deluxe:'Deluxe Room',
+               exec:'Executive Room', jsuite:'Junior Suite', suite:'Suite',
+               esuite:'Executive Suite', royal:'Royal Suite' },
+        meal:{ ro:'Room Only — no meals included', bb:'Bed & Breakfast', hb:'Half Board — breakfast & dinner',
+               fb:'Full Board — breakfast, lunch & dinner', ai:'All Inclusive — all meals & drinks',
+               uai:'Ultra All Inclusive — all meals, drinks & services' },
+        issuer:'Issued by', sig:'Authorized Signature',
+        page_f:(i,n)=>`page ${i} / ${n}`,
+        eco:'Please consider your environmental responsibility',
+        foot_note:'Electronically generated · No signature required', foot_page:'page 1 / 1',
+        nights_f:n=>`${n}`,
+        occ_f:(a,ch,ages,r,rt)=>{
+          const parts=[`${a} Adult${a!==1?'s':''}`];
+          if(ch>0) parts.push(`${ch} Child${ch!==1?'ren':''}${ages?` (${ages})`:''}`);
+          return `${r} × ${rt} — ` + parts.join(' · ');
+        },
+        terms_html:`
+          <p><b>1.</b> Please present this voucher together with a valid photo ID upon arrival at the hotel. A major credit card may be required at check-in for deposit and incidentals.</p>
+          <p><b>2.</b> Standard check-in 14:00 · Check-out 12:00 (subject to hotel policy). Any additional fees such as parking or other services are payable directly to the hotel.</p>
+          <p><b>3.</b> For some bookings, any changes or cancellations must be made at least 48 hours before check-in.</p>
+          <p><b>4.</b> This voucher is non-transferable and valid only for the guests named above.</p>
+          <p><b>5.</b> Some bookings are non-refundable once the voucher has been issued.</p>
+          <p><b>6.</b> In case of early departure, the full reservation charge is applicable and no refund will be claimed.</p>
+          <p><b>7.</b> All charges are covered for this booking excluding government taxes or resort fees (if any), to be paid by the guest directly at the hotel upon arrival.</p>`
+      }
+    }
+  };
+
+  /* ---------- Guest rows ----------
+     The hidden #guest textarea stays the single source of truth so storage,
+     language switching and the QR link keep working unchanged. One guest per
+     line, "title|first|last"; a line with no pipe is an older plain name. */
+  const TITLES = ['mr','mrs','ms','mstr','dr'];
+  const KID_TITLES = ['mstr','miss'];
+  // Adults and children share the machinery; a child row adds an age box.
+  const PEOPLE = {
+    guest:{ field:'guest', rows:'guest_rows', titles:TITLES, def:'mr',  age:false },
+    kids: { field:'kids',  rows:'kid_rows',   titles:KID_TITLES, def:'mstr', age:true  }
+  };
+
+  function parsePersonLine(line){
+    const p = String(line).split('|');
+    return p.length>1 ? {t:p[0]||'', f:p[1]||'', l:p[2]||'', a:p[3]||''} : {t:'', f:line, l:'', a:''};
+  }
+  const parsePeople = kind =>
+    ($(PEOPLE[kind].field).value||'').split('\n').map(s=>s.trim()).filter(Boolean).map(parsePersonLine);
+  const parsedGuests = () => parsePeople('guest');
+
+  function guestFullName(g, d){
+    const t = g.t && d.title[g.t] ? d.title[g.t] : '';
+    return [t, g.f, g.l].map(s=>String(s||'').trim()).filter(Boolean).join(' ');
+  }
+
+  function buildPersonRow(kind, g){
+    const cfg = PEOPLE[kind], t = T[lang];
+    const row = document.createElement('div');
+    row.className = 'grow' + (cfg.age ? ' krow' : '');
+
+    const sel = document.createElement('select');
+    sel.className = 'g-title';
+    cfg.titles.forEach(code=>{
+      const o = document.createElement('option');
+      o.value = code;
+      o.textContent = (cfg.age ? t.kid_opt : t.title_opt)[code];
+      sel.append(o);
+    });
+    sel.value = cfg.titles.includes(g.t) ? g.t : cfg.def;
+
+    const first = document.createElement('input');
+    first.className='g-first'; first.value=g.f||''; first.placeholder=t.gph.first;
+    const last = document.createElement('input');
+    last.className='g-last'; last.value=g.l||''; last.placeholder=t.gph.last;
+    const fields = [sel,first,last];
+
+    if(cfg.age){
+      const age = document.createElement('input');
+      age.className='g-age'; age.type='number'; age.min='0'; age.max='17';
+      age.value=g.a||''; age.placeholder=t.gph.age;
+      fields.push(age);
+    }
+
+    const del = document.createElement('button');
+    del.type='button'; del.className='g-del'; del.textContent='×';
+    del.onclick = ()=>{
+      row.remove();
+      collectPeople(kind);
+      if(kind==='guest') renderGuestGroups();   // the rooms re-pack after a removal
+    };
+
+    fields.forEach(el=>el.addEventListener('input',()=>collectPeople(kind)));
+    row.append(...fields, del);
+    return row;
+  }
+
+  function addKidRow(focus){
+    const row = buildPersonRow('kids', {t:'mstr',f:'',l:'',a:''});
+    $('kid_rows').append(row);
+    if(focus) row.querySelector('.g-first').focus();
+  }
+
+  /* Guests are laid out room by room: the rows are packed into boxes of the
+     room type's capacity, so a third guest opens a second room on screen. The
+     boxes are rebuilt only when a row is added or removed, never while typing,
+     which would steal the caret. */
+  function readRows(kind){
+    const cfg = PEOPLE[kind];
+    return [...$(cfg.rows).querySelectorAll('.grow')].map(r=>({
+      t: r.querySelector('.g-title').value,
+      f: r.querySelector('.g-first').value.trim(),
+      l: r.querySelector('.g-last').value.trim(),
+      a: cfg.age ? r.querySelector('.g-age').value.trim() : ''
+    }));
+  }
+
+  function renderGuestGroups(people){
+    const t=T[lang];
+    let list = people || readRows('guest');
+    if(!list.length) list = [{t:'mr',f:'',l:'',a:''}];
+    const cap = ROOM_CAP[$('roomtype').value] || list.length;
+    const typeName = $('roomtype').value==='other'
+      ? ($('room').value || t.form.roomtype) : t.room_opt[$('roomtype').value];
+    const host=$('guest_rows');
+    host.replaceChildren();
+    for(let i=0;i<list.length;i+=cap){
+      const box=document.createElement('div'); box.className='room-box';
+      const head=document.createElement('div'); head.className='room-head';
+      const nm=document.createElement('span'); nm.textContent=t.form.room_n(i/cap+1);
+      const cp=document.createElement('span'); cp.className='cap'; cp.textContent=typeName;
+      head.append(nm,cp);
+      box.append(head, ...list.slice(i,i+cap).map(g=>buildPersonRow('guest',g)));
+      host.append(box);
+    }
+  }
+
+  function addGuestRow(focus){
+    const list = readRows('guest');
+    list.push({t:'mr',f:'',l:'',a:''});
+    renderGuestGroups(list);
+    if(focus){
+      const rows=$('guest_rows').querySelectorAll('.g-first');
+      rows[rows.length-1].focus();
+    }
+  }
+
+  function renderPeopleRows(){
+    renderGuestGroups(parsePeople('guest'));
+    $('kid_rows').replaceChildren(...parsePeople('kids').map(g=>buildPersonRow('kids',g)));
+  }
+  const renderGuestRows = renderPeopleRows;
+
+  function collectPeople(kind){
+    const cfg = PEOPLE[kind];
+    const people = readRows(kind).filter(p=>p.f||p.l);
+
+    $(cfg.field).value = people.map(p=>`${p.t}|${p.f}|${p.l}${cfg.age?'|'+p.a:''}`).join('\n');
+
+    if(cfg.age){                      // keep the old count/ages fields in step
+      $('children').value = people.length;
+      $('cages').value = people.map(p=>p.a).filter(Boolean).join(', ');
+    } else if(people.length){
+      $('adults').value = people.length;
+    }
+    generate();
+  }
+
+  const todayISO = () => new Date().toISOString().slice(0,10);
+  const addDays = (iso,n)=>{const d=new Date(iso);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);};
+  /* A booking with several rooms can run past the bottom of the sheet, and the
+     print rules clip it rather than spill. Rather than lose a line, shrink the
+     body block just enough to fit; a voucher that already fits is untouched. */
+  const PRINT_H = 296/25.4*96;
+  function fitBody(){
+    const doc=$('doc'), cols=doc.querySelector('.cols'), foot=doc.querySelector(':scope > .foot');
+    cols.style.zoom='';
+    const mh=doc.style.minHeight;
+    doc.style.minHeight='0'; foot.style.position='static';
+    for(let pass=0; pass<3; pass++){
+      const over = doc.scrollHeight - PRINT_H;
+      if(over <= 0) break;
+      const h = cols.getBoundingClientRect().height;
+      const k = (parseFloat(cols.style.zoom)||1) * Math.max(.7, (h-over-2)/h);
+      cols.style.zoom = k;
+    }
+    doc.style.minHeight=mh; foot.style.position='';
+  }
+
+  function fmtDate(iso,l){
+    if(!iso) return '—';
+    try{ return new Date(iso).toLocaleDateString(l==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+    catch(e){ return iso; }
+  }
+  const calcNights=(a,b)=> (!a||!b)?0:Math.max(1,Math.round((new Date(b)-new Date(a))/86400000));
+  const genRef=()=>`MR-${new Date().getFullYear()}-${Math.floor(1000+Math.random()*9000)}`;
+
+  function saveCurrent(){
+    TEXT_FIELDS.forEach(f=>{store[lang][f]=$(f).value;});
+    store.shared = store.shared||{};
+    SHARED_FIELDS.forEach(f=>{store.shared[f]=$(f).value;});
+  }
+  function loadForLang(l){
+    TEXT_FIELDS.forEach(f=>{$(f).value=(store[l]&&store[l][f])||'';});
+    if(store.shared) SHARED_FIELDS.forEach(f=>{ if(store.shared[f]!=null) $(f).value=store.shared[f]; });
+  }
+
+  function applyFormLang(l){
+    const t=T[l];
+    document.documentElement.setAttribute('dir', l==='ar'?'rtl':'ltr');
+    document.documentElement.setAttribute('lang', l);
+    document.body.setAttribute('data-lang', l);
+    $('ui_title').textContent=t.page_title;
+    const map={ref:'lbl_ref',confirm:'lbl_confirm',status:'lbl_status',hotel:'lbl_hotel_in',stars:'lbl_stars_in',
+      loc:'lbl_loc_in',zone:'lbl_zone_in',hphone:'lbl_hphone_in',guest:'lbl_guest_in',roomtype:'lbl_roomtype_in',room:'lbl_room_in',
+      checkin:'lbl_checkin_in',checkout:'lbl_checkout_in',nights:'lbl_nights_in',rooms:'lbl_rooms_in',
+      adults:'lbl_adults_in',kids:'lbl_kids_in',hpic:'lbl_hpic_in',
+      mealplan:'lbl_mealplan_in',meals:'lbl_meals_in',
+      issued:'lbl_issued_in',price:'lbl_price_in',currency:'lbl_currency_in',paystat:'lbl_paystat_in',
+      priceshow:'lbl_priceshow_in',
+      issuer:'lbl_issuer_in',xnotes:'lbl_notes_in'};
+    Object.keys(map).forEach(k=>{ const el=$(map[k]); if(el) el.textContent=t.form[k]; });
+    $('btn_gen').textContent=t.form.gen;
+    $('btn_print').textContent=t.form.print;
+    $('btn_reset').textContent=t.form.reset;
+    if($('btnInstall')) $('btnInstall').textContent=t.form.install;
+    Object.keys(t.ph).forEach(k=>{ const el=$(k); if(el) el.placeholder=t.ph[k]; });
+    $('opt_confirmed').textContent=t.status_opt.confirmed;
+    $('opt_pending').textContent=t.status_opt.pending;
+    $('opt_cancelled').textContent=t.status_opt.cancelled;
+    $('opt_pay_none').textContent=t.pay_opt.none;
+    $('opt_pay_paid').textContent=t.pay_opt.paid;
+    $('opt_pay_unpaid').textContent=t.pay_opt.unpaid;
+    $('opt_pay_partial').textContent=t.pay_opt.partial;
+    $('opt_ps_yes').textContent=t.show_opt.yes;
+    $('opt_ps_no').textContent=t.show_opt.no;
+    $('btn_addguest').textContent=t.form.addguest;
+    $('btn_addkid').textContent=t.form.addkid;
+    Object.keys(t.meal_opt).forEach(k=>{ $('opt_m_'+k).textContent=t.meal_opt[k]; });
+    Object.keys(t.room_opt).forEach(k=>{ $('opt_r_'+k).textContent=t.room_opt[k]; });
+    Object.keys(t.room_grp).forEach(k=>{ $('og_'+k).label=t.room_grp[k]; });
+    $('btn_log').textContent=t.log.btn;
+    $('log_title').textContent=t.log.title;
+    $('log_q').placeholder=t.log.q;
+    $('btn_log_csv').textContent=t.log.csv;
+    $('btn_log_clear').textContent=t.log.clear;
+    if($('log_panel').style.display!=='none') renderLog();
+  }
+
+  function setLang(l){
+    if(l===lang) return;
+    saveCurrent(); lang=l;
+    $('btnAr').classList.toggle('active', l==='ar');
+    $('btnEn').classList.toggle('active', l==='en');
+    $('doc').setAttribute('data-lang', l);
+    applyFormLang(l); loadForLang(l); renderGuestRows(); fillHotelList(); generate();
+    try{ localStorage.setItem('iv:lang', l); }catch(e){}
+  }
+
+  function initDefaults(){
+    if(!$('ref').value) $('ref').value=genRef();
+    if(!$('checkin').value) $('checkin').value=todayISO();
+    if(!$('checkout').value) $('checkout').value=addDays($('checkin').value||todayISO(),3);
+    if(!$('issued').value) $('issued').value=todayISO();
+  }
+
+  function generate(){
+    initDefaults(); saveCurrent();
+    const t=T[lang], d=t.doc;
+
+    const L={d_co:d.co,d_k_name:d.k_name,d_k_addr2:d.k_addr2,d_addr2:d.addr2,d_k_city:d.k_city,d_city:d.city,
+      d_k_country:d.k_country,d_country:d.country,d_k_phone:d.k_phone,d_caddr:d.caddr,d_k_partner:d.k_partner,
+      d_k_booking:d.booking,d_k_issued:d.issued,d_k_conf:d.conf,d_k_qr:d.qr,
+      d_k_hotel:d.hotel,d_k_in:d.in,d_k_out:d.out,d_k_nights:d.nights,
+      d_k_addr:d.addr,d_k_zone:d.zone,d_k_hphone:d.hphone,d_k_roomtype:d.roomtype,
+      d_k_rooms:d.rooms,d_k_guests:d.guests,d_k_supp:d.supp,d_k_others:d.others,
+      d_k_holder:d.holder,d_k_hname:d.hname,
+      d_k_contact:d.contact,d_k_cname:d.cname,d_k_caddr:d.k_caddr,d_k_cmail:d.cmail,d_cname:d.co,d_k_xnotes:d.xnotes,
+      d_k_issuer:d.issuer,d_k_sig:d.sig,d_k_eco:d.eco,
+      d_foot_co:d.co,d_foot_note:d.foot_note};
+    Object.keys(L).forEach(k=>{ const el=$(k); if(el) el.textContent=L[k]; });
+    $('d_terms').innerHTML=d.terms_html;
+
+    $('d_ref').textContent=$('ref').value||'—';
+    $('d_conf').textContent=$('confirm').value||'—';
+    $('d_issued').textContent=fmtDate($('issued').value||todayISO(),lang);
+    $('d_hotel').textContent=$('hotel').value||'—';
+    $('d_loc').textContent=$('loc').value||'—';
+    $('d_zone').textContent=$('zone').value||'—';
+    $('d_hphone').textContent=$('hphone').value||'—';
+    const rt=$('roomtype').value;
+    $('room_wrap').style.display = rt==='other' ? '' : 'none';
+    $('d_room').textContent = rt==='other' ? ($('room').value||'—') : d.room[rt];
+    $('d_in').textContent=fmtDate($('checkin').value,lang);
+    $('d_out').textContent=fmtDate($('checkout').value,lang);
+    const mp=$('mealplan').value;
+    $('meals_wrap').style.display = mp==='other' ? '' : 'none';
+    $('d_supp').textContent = mp==='other' ? ($('meals').value||'—') : d.meal[mp];
+
+    const sv=parseInt($('stars').value,10)||0;
+    $('d_stars').textContent=sv?'★'.repeat(sv):'';
+
+    const adultNames=parsedGuests().map(x=>guestFullName(x,d)).filter(Boolean);
+    const kidPeople=parsePeople('kids');
+    const kidNames=kidPeople.map(x=>{
+      const n=guestFullName(x,d);
+      return n ? (x.a ? `${n} (${d.age_f(x.a)})` : n) : '';
+    }).filter(Boolean);
+    const g=adultNames.concat(kidNames);
+    const cap=ROOM_CAP[rt];
+    const li=(n,i)=>`<li><span class="n">${i+1}.</span><span>${esc(n)}</span></li>`;
+    if(!g.length){
+      $('d_guests').innerHTML='<li>—</li>';
+    } else if(cap && adultNames.length>cap){
+      // More than one room: say who sleeps where, which is what reception asks.
+      const typeName=d.room[rt];
+      let html='', i=0;
+      for(let s=0;s<adultNames.length;s+=cap){
+        html+=`<li class="rh">${esc(d.room_n(s/cap+1))} — ${esc(typeName)}</li>`;
+        html+=adultNames.slice(s,s+cap).map(n=>li(n,i++)).join('');
+      }
+      html+=kidNames.map(n=>li(n,i++)).join('');
+      $('d_guests').innerHTML=html;
+    } else {
+      $('d_guests').innerHTML=g.map(li).join('');
+    }
+    $('d_holder').textContent = adultNames[0] || g[0] || '—';
+
+    autoRooms();
+    const r=parseInt($('rooms').value,10)||1;
+    const a=parseInt($('adults').value,10)||adultNames.length||1;
+    const ch=kidPeople.length || parseInt($('children').value,10) || 0;
+    $('d_roomsline').textContent=d.occ_f(a,ch,($('cages').value||'').trim(),r,
+      rt==='other' ? ($('room').value||d.roomtype) : d.room[rt]);
+
+    applyPhoto();
+
+    const mn=parseInt($('nights').value,10), an=calcNights($('checkin').value,$('checkout').value);
+    const n=(mn&&mn>0)?mn:an;
+    $('d_nights').textContent= n?d.nights_f(n):'—';
+
+    const sVal=$('status').value;
+    $('d_status_txt').textContent=t.status_opt[sVal]||t.status_opt.confirmed;
+    $('d_status_txt').className='ref-st st-'+sVal;
+
+    const iss=$('issuer').value||'';
+    $('d_issuer').textContent=iss||'—';
+    $('d_issuer_email').textContent=STAFF_EMAIL[iss]||'';
+
+    // A filled price adds a second sheet; without one the voucher stays single-page,
+    // which is what goes to the hotel.
+    const rawP=($('price').value||'').replace(/[^\d.,-]/g,'').replace(/,/g,'').trim();
+    const pNum=parseFloat(rawP);
+    hasPrice = !(rawP==='' || isNaN(pNum)) && $('priceshow').value!=='no';
+    $('doc2').style.display = hasPrice ? '' : 'none';
+    $('doc2').setAttribute('data-lang',lang);
+    if(hasPrice){
+      $('d2_k_price').textContent=d.price;
+      $('d2_k_total').textContent=d.k_total;
+      $('d2_k_pay').textContent=d.k_pay;
+      $('d2_total').textContent=`${pNum.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ${$('currency').value}`;
+      const ps=$('paystat').value;
+      $('d2_payrow').style.display = ps ? '' : 'none';
+      $('d2_pay').textContent = ps ? t.pay_opt[ps] : '';
+    }
+    $('d_foot_page').textContent = d.page_f(1, hasPrice?2:1);
+
+    const xn=($('xnotes').value||'').trim();
+    $('xnotes-blk').style.display = xn ? '' : 'none';
+    $('d_xnotes').textContent = xn;
+
+    fitBody();
+    updateQR();
+
+    if(!viewMode) try{
+      localStorage.setItem('iv:store', JSON.stringify(store));
+      if(hotelPhoto) localStorage.setItem('iv:photo', hotelPhoto);
+      else localStorage.removeItem('iv:photo');
+    }catch(e){}
+  }
+
+  /* ---------- Room allocation ----------
+     Adults per room of each type. Children are left out: hotels place them in
+     the parents' room, and an extra bed is a request to the hotel, not a room. */
+  const ROOM_CAP = { single:1, double:2, twin:2, triple:3, quad:4, family:4,
+                     standard:2, superior:2, deluxe:2, exec:2,
+                     jsuite:2, suite:2, esuite:2, royal:2 };
+
+  // Typing in the rooms box takes the split over for good: a group may well
+  // want three doubles for four people, and we must not argue with that.
+  let roomsTouched = false;
+
+  function autoRooms(){
+    // A voucher opened from its link must show the split it was printed with.
+    if(roomsTouched || viewMode) return;
+    const cap = ROOM_CAP[$('roomtype').value];
+    if(!cap) return;                       // "other": its capacity is unknown
+    const adults = parsedGuests().length || parseInt($('adults').value,10) || 0;
+    if(!adults) return;
+    $('rooms').value = Math.ceil(adults/cap);
+  }
+
+  /* ---------- Issued-voucher log ----------
+     Each issued voucher is kept with the link that rebuilds it, so an entry can
+     be reopened exactly as it was printed even after the form has moved on. */
+  const LOG_MAX = 400;
+  const loadLog = () => { try{ return JSON.parse(localStorage.getItem('iv:log')||'[]'); }catch(e){ return []; } };
+  const putLog  = l => { try{ localStorage.setItem('iv:log', JSON.stringify(l)); }catch(e){} };
+
+  async function issueVoucher(){
+    generate();
+    const ref=($('ref').value||'').trim();
+    if(!ref) return;                       // nothing to file it under
+    const rec={
+      at:new Date().toISOString(), lang,
+      ref, conf:($('confirm').value||'').trim(),
+      hotel:($('hotel').value||'').trim(),
+      holder:$('d_holder').textContent,
+      cin:$('checkin').value, cout:$('checkout').value,
+      rooms:$('rooms').value, status:$('status').value,
+      price:($('price').value||'').trim(), cur:$('currency').value, pay:$('paystat').value,
+      issuer:$('issuer').value,
+      url: await bookingLink()
+    };
+    const log=loadLog();
+    // Re-issuing the same reference replaces its entry rather than piling up
+    // near-identical rows; the log is a list of bookings, not of clicks.
+    const i=log.findIndex(r=>r.ref===rec.ref && r.lang===rec.lang);
+    if(i>=0) log[i]=rec; else log.unshift(rec);
+    putLog(log.slice(0,LOG_MAX));
+    renderLog();
+    flashSaved(log.length);
+  }
+
+  function flashSaved(n){
+    const b=$('btn_gen'), old=b.textContent;
+    b.textContent=T[lang].log.saved(n);
+    setTimeout(()=>{ b.textContent=old; }, 1800);
+  }
+
+  function toggleLog(){
+    const p=$('log_panel');
+    const show = p.style.display==='none';
+    p.style.display = show ? '' : 'none';
+    if(show){ renderLog(); p.scrollIntoView({behavior:'smooth',block:'start'}); }
+  }
+
+  function renderLog(){
+    const t=T[lang].log, all=loadLog();
+    const q=($('log_q').value||'').trim().toLowerCase();
+    const rows = q ? all.filter(r=>[r.ref,r.conf,r.hotel,r.holder].join(' ').toLowerCase().includes(q)) : all;
+    $('log_empty').textContent = all.length ? t.none : t.empty;
+    $('log_empty').style.display = rows.length ? 'none' : '';
+    $('log_rows').replaceChildren(...rows.map(r=>logRow(r,t)));
+  }
+
+  function logRow(r,t){
+    const tr=document.createElement('tr');
+    const cell=(html,cls)=>{ const td=document.createElement('td'); if(cls) td.className=cls; td.innerHTML=html; return td; };
+    const at=new Date(r.at);
+    const when=isNaN(at)?'':at.toLocaleDateString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB')+' '+
+               at.toLocaleTimeString(lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit'});
+    const price=r.price ? `${parseFloat(r.price).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} ${r.cur||''}` : '—';
+
+    tr.append(
+      cell(`<div class="log-ref">${esc(r.ref)}</div><div class="log-at">${esc(when)}</div>`),
+      cell(`<div>${esc(r.hotel||'—')}</div><div class="log-at">${esc(r.holder||'')}</div>`),
+      cell(`<div class="log-at">${esc(fmtDate(r.cin,lang))} → ${esc(fmtDate(r.cout,lang))}</div>
+            <div class="log-at">${esc(r.issuer||'')}</div>`),
+      cell(esc(price),'log-amt')
+    );
+
+    const act=document.createElement('td'); act.className='log-act';
+    const open=document.createElement('button'); open.textContent=t.open;
+    open.onclick=()=>window.open(r.url,'_blank','noopener');
+    const edit=document.createElement('button'); edit.textContent=t.edit;
+    edit.onclick=()=>editFromLog(r.url);
+    const del=document.createElement('button'); del.textContent=t.del; del.className='del';
+    del.onclick=()=>{ putLog(loadLog().filter(x=>!(x.ref===r.ref&&x.lang===r.lang&&x.at===r.at))); renderLog(); };
+    act.append(edit,open,del);
+    tr.append(act);
+    return tr;
+  }
+
+  function clearLog(){
+    if(!confirm(T[lang].log.confirm)) return;
+    putLog([]); renderLog();
+  }
+
+  function exportLog(){
+    const rows=loadLog();
+    if(!rows.length) return;
+    const head=['issued_at','ref','confirmation','hotel','holder','check_in','check_out','rooms','status','price','currency','payment','issuer','link'];
+    // Excel reads a UTF-8 CSV as mojibake without the BOM, and Arabic names are
+    // exactly what this file is for.
+    const q=v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`;
+    const body=rows.map(r=>[r.at,r.ref,r.conf,r.hotel,r.holder,r.cin,r.cout,r.rooms,r.status,r.price,r.cur,r.pay,r.issuer,r.url].map(q).join(','));
+    const blob=new Blob(['\ufeff'+[head.join(','),...body].join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=`alyame-vouchers-${todayISO()}.csv`;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }
+
+  /* ---------- Saved hotels ----------
+     A hotel's name and address are written per language, so the directory is
+     keyed by language too: picking "Regency Palace" in English must not pull
+     in the Arabic address. */
+  const HOTEL_FIELDS = ['loc','zone','hphone','stars','hpicurl'];
+  const hotelKey = n => n.trim().toLowerCase().replace(/\s+/g,' ');
+
+  function loadHotels(){
+    try{ return JSON.parse(localStorage.getItem('iv:hotels')||'{}'); }catch(e){ return {}; }
+  }
+  function hotelsFor(l){ return loadHotels()[l] || {}; }
+
+  function fillHotelList(){
+    const book = hotelsFor(lang);
+    $('hotels_dl').replaceChildren(...Object.values(book).map(h=>{
+      const o=document.createElement('option'); o.value=h.name; return o;
+    }));
+  }
+
+  // Called when a field is left, not on every keystroke: half-typed names
+  // would otherwise pile up in the list.
+  function rememberHotel(){
+    if(viewMode) return;
+    const name=($('hotel').value||'').trim();
+    if(!name || !($('loc').value||'').trim()) return;
+    const all=loadHotels();
+    const book=all[lang]||(all[lang]={});
+    const rec={name};
+    HOTEL_FIELDS.forEach(f=>rec[f]=$(f).value||'');
+    book[hotelKey(name)]=rec;
+    try{ localStorage.setItem('iv:hotels', JSON.stringify(all)); }catch(e){}
+    fillHotelList();
+  }
+
+  function applySavedHotel(){
+    const rec = hotelsFor(lang)[hotelKey($('hotel').value||'')];
+    if(!rec) return;
+    $('hotel').value=rec.name;
+    HOTEL_FIELDS.forEach(f=>{ if(rec[f]) $(f).value=rec[f]; });
+    hotelPhoto='';
+    generate();
+  }
+
+  $('hotel').addEventListener('input', applySavedHotel);
+  ['hotel'].concat(HOTEL_FIELDS).forEach(id=>$(id).addEventListener('change', rememberHotel));
+
+  /* ---------- QR: a link that opens this very voucher ----------
+     The booking travels inside the link itself (no server), so the QR has to
+     stay small: values go in as a bare array in ALL_FIELDS order — no keys —
+     and are deflated when the browser can. */
+  const ALL_FIELDS = TEXT_FIELDS.concat(SHARED_FIELDS);
+  const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const unb64u = s => { s=s.replace(/-/g,'+').replace(/_/g,'/'); const b=atob(s); return Uint8Array.from(b,c=>c.charCodeAt(0)); };
+
+  async function squeeze(bytes,mode){
+    if(typeof CompressionStream==='undefined' && typeof DecompressionStream==='undefined') return null;
+    try{
+      const S = mode==='deflate' ? new CompressionStream('deflate-raw') : new DecompressionStream('deflate-raw');
+      const buf = await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer();
+      return new Uint8Array(buf);
+    }catch(e){ return null; }
+  }
+
+  async function bookingLink(){
+    const json = JSON.stringify(ALL_FIELDS.map(f=>$(f).value||'').concat(lang));
+    const raw = new TextEncoder().encode(json);
+    const z = await squeeze(raw,'deflate');
+    const payload = (z && z.length < raw.length) ? 'z'+b64u(z) : 'j'+b64u(raw);
+    const base = location.href.split('#')[0];
+    return base + '#v=' + payload;
+  }
+
+  let qrSeq = 0;
+  async function updateQR(){
+    const my = ++qrSeq;
+    const url = await bookingLink();
+    if(my !== qrSeq) return;            // a newer generate() already won
+    // Level L keeps the module count down: at this print size a bigger module
+    // helps a phone far more than extra error correction. padding = quiet zone.
+    new QRious({element:$('qr'),value:url,level:'L',size:440,
+                foreground:'#111111',background:'#ffffff',padding:16});
+    buildPage2();
+  }
+
+  /* The price sheet reuses page 1's masthead and footer rather than keeping a
+     second copy of that markup in sync. Cloned ids are stripped so nothing is
+     duplicated, and the QR canvas is swapped for a picture of itself — a cloned
+     canvas comes out blank. */
+  function buildPage2(){
+    if(!hasPrice) return;
+    const d = T[lang].doc;
+    ['mast','foot'].forEach(part=>{
+      const slot = $(part+'2');
+      const copy = document.querySelector('#doc .'+part).cloneNode(true);
+      copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+      copy.removeAttribute('id');
+      const qrow = copy.querySelector('.qrow');
+      if(qrow){
+        const box = document.createElement('div');
+        box.className = 'qrbox2';
+        const im = document.createElement('img');
+        im.src = $('qr').toDataURL('image/png');
+        im.alt = '';
+        const cap = document.createElement('p');
+        cap.textContent = d.qr;
+        box.append(im, cap);
+        qrow.append(box);
+      }
+      const pg = copy.querySelector('.pg div:last-child');
+      if(pg) pg.textContent = d.page_f(2,2);
+      slot.replaceChildren(copy);
+    });
+  }
+
+  const payloadOf = s => (/[#&]v=([A-Za-z0-9\-_]+)/.exec(s||'')||[])[1];
+
+  /* Puts a booking from a link back on screen, either to be read (view mode,
+     from a scanned QR) or to be worked on again (edit mode, from the log or
+     the "open an editable copy" button). */
+  async function applyPayload(body, edit){
+    if(!body) return false;
+    try{
+      const flag = body[0], bytes = unb64u(body.slice(1));
+      const raw = flag==='z' ? await squeeze(bytes,'inflate') : bytes;
+      if(!raw) return false;
+      const vals = JSON.parse(new TextDecoder().decode(raw));
+      if(!Array.isArray(vals)) return false;
+      viewMode = !edit;
+      hotelPhoto = '';
+      const vl = vals[ALL_FIELDS.length];
+      lang = (vl==='en'||vl==='ar') ? vl : 'ar';
+      ALL_FIELDS.forEach((f,i)=>{ const el=$(f); if(el && vals[i]!=null) el.value=vals[i]; });
+      applyFormLang(lang);
+      renderGuestRows();
+      $('doc').setAttribute('data-lang',lang);
+      $('btnAr').classList.toggle('active',lang==='ar');
+      $('btnEn').classList.toggle('active',lang==='en');
+      document.body.classList.toggle('view-only', !edit);
+      $('view-bar').style.display = edit ? 'none' : 'flex';
+      if(edit){
+        // Keep the split this voucher was issued with until the user changes
+        // something that should move it.
+        roomsTouched = true;
+        $('doc').style.zoom=''; $('doc2').style.zoom='';
+      }else{
+        $('btn_view_print').textContent=T[lang].form.print;
+        $('btn_view_edit').textContent = lang==='ar' ? 'فتح نسخة للتحرير' : 'Open an editable copy';
+      }
+      generate();
+      fitDoc();
+      return true;
+    }catch(e){ return false; }
+  }
+
+  const loadFromHash = () => applyPayload(payloadOf(location.hash), false);
+
+  // Dropping the hash keeps a reload from putting the voucher back in view mode.
+  function dropHash(){
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+
+  async function leaveViewMode(){
+    const p = payloadOf(location.hash);
+    dropHash();
+    if(!(await applyPayload(p, true))) location.reload();
+    window.scrollTo(0,0);
+  }
+
+  async function editFromLog(url){
+    if(!(await applyPayload(payloadOf(url), true))) return;
+    dropHash();
+    $('log_panel').style.display='none';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // A scanned voucher usually opens on a phone: shrink the A4 sheet to the
+  // screen so it is readable without pinching, but never when printing.
+  const A4W = 210/25.4*96;
+  function fitDoc(){
+    if(!viewMode) return;
+    const s = Math.min(1, (document.documentElement.clientWidth-12)/A4W);
+    [$('doc'),$('doc2')].forEach(el=>{ el.style.zoom = s<1 ? s : ''; });
+  }
+  window.addEventListener('resize',fitDoc);
+  window.addEventListener('beforeprint',()=>{ $('doc').style.zoom=''; $('doc2').style.zoom=''; });
+  window.addEventListener('afterprint',fitDoc);
+
+  /* ---------- Hotel photo ---------- */
+  function applyPhoto(){
+    const img=$('d_hpic'), ph=$('d_hpic_ph');
+    const src = hotelPhoto || ($('hpicurl').value || '').trim();
+    if(!src){ img.style.display='none'; img.removeAttribute('src'); ph.style.display=''; $('pic_hint').textContent=''; return; }
+    ph.style.display='none';
+    img.style.display='';
+    $('pic_hint').textContent='';
+    img.onerror=()=>{ img.style.display='none'; ph.style.display='';
+      $('pic_hint').textContent = lang==='ar'
+        ? 'تعذّر تحميل الصورة من الرابط — بعض المواقع تمنع الاستخدام الخارجي. جرّب زر «ملف».'
+        : 'Could not load that URL — some sites block hotlinking. Try the “File” button.'; };
+    img.onload=()=>{ $('pic_hint').textContent=''; };
+    img.src=src;
+  }
+
+  // Downscale before storing so a photo can't blow past the localStorage quota
+  function readPhotoFile(file){
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const im=new Image();
+      im.onload=()=>{
+        const MAX=560, s=Math.min(1, MAX/im.width);
+        const cv=document.createElement('canvas');
+        cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s);
+        cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
+        hotelPhoto=cv.toDataURL('image/jpeg',0.82);
+        $('hpicurl').value='';
+        generate();
+      };
+      im.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  }
+
+  function clearPhoto(){ hotelPhoto=''; $('hpicurl').value=''; $('hpicfile').value=''; generate(); }
+
+  function resetForm(){
+    document.querySelectorAll('input,textarea').forEach(i=>i.value='');
+    hotelPhoto='';
+    $('children').value='0';
+    $('status').selectedIndex=0; $('stars').selectedIndex=0; $('currency').selectedIndex=0; $('paystat').selectedIndex=0; $('priceshow').selectedIndex=0; $('mealplan').value='bb'; $('roomtype').value='double'; $('rooms').value='1'; $('adults').value='1';
+    store.ar={}; store.en={}; store.shared={};
+    roomsTouched=false;
+    renderGuestRows();
+    initDefaults(); generate();
+  }
+
+  try{
+    const s=JSON.parse(localStorage.getItem('iv:store')||'{}');
+    if(s.ar) store.ar=s.ar; if(s.en) store.en=s.en; if(s.shared) store.shared=s.shared;
+    const sl=localStorage.getItem('iv:lang'); if(sl==='en'||sl==='ar') lang=sl;
+    hotelPhoto = localStorage.getItem('iv:photo') || '';
+  }catch(e){}
+
+  applyFormLang(lang); loadForLang(lang); renderGuestRows(); fillHotelList();
+  $('doc').setAttribute('data-lang',lang);
+  $('btnAr').classList.toggle('active',lang==='ar');
+  $('btnEn').classList.toggle('active',lang==='en');
+
+  $('ref').addEventListener('dblclick',()=>{$('ref').value=genRef();});
+  function syncNights(){ const n=calcNights($('checkin').value,$('checkout').value); if(n) $('nights').value=n; }
+  $('checkin').addEventListener('change',()=>{syncNights();generate();});
+  $('checkout').addEventListener('change',()=>{syncNights();generate();});
+  $('rooms').addEventListener('input',()=>{ roomsTouched=true; });
+  // A different room type repacks the guests into differently sized rooms.
+  $('roomtype').addEventListener('change',()=>{ renderGuestGroups(); generate(); });
+  ['rooms','adults','children','cages','nights','stars','status','issuer','issued','price','currency','paystat','priceshow','mealplan','roomtype'].forEach(id=>$(id).addEventListener('input',generate));
+  $('hpicurl').addEventListener('change',()=>{ hotelPhoto=''; generate(); });
+  $('hpicfile').addEventListener('change',e=>{ if(e.target.files[0]) readPhotoFile(e.target.files[0]); });
+
+  loadFromHash().then(opened=>{ if(!opened) generate(); });
+  // A hash-only navigation doesn't reload the page, so a link pasted into an
+  // already-open tab would otherwise do nothing.
+  window.addEventListener('hashchange',()=>location.reload());
+
+  if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  let dp=null;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('btnInstall').style.display='inline-block';});
+  window.addEventListener('appinstalled',()=>{dp=null;$('btnInstall').style.display='none';});
+  function installApp(){
+    if(!dp){ alert(lang==='ar'?'على iPhone: Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية.\nعلى Android/الكمبيوتر: قائمة المتصفح ← تثبيت التطبيق.':'On iPhone: Safari → Share → Add to Home Screen.\nOn Android/Desktop: browser menu → Install App.'); return; }
+    dp.prompt(); dp.userChoice.finally(()=>{dp=null;});
+  }
+</script>
+</body>
+</html>
